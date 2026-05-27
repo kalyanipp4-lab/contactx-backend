@@ -3,13 +3,13 @@ const cors = require("cors");
 const mongoose = require("mongoose");
 
 const Contact =
-  require("./models/Contact");
+  require("./models/ContactTemp");
 
 const User =
-  require("./models/User");
+  require("./models/UserTemp");
 
 const Admin =
-  require("./models/Admin");
+  require("./models/AdminTemp");
 
 const app = express();
 
