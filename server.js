@@ -13,29 +13,30 @@ const Admin =
 
 const app = express();
 
-/* ================= MIDDLEWARE ================= */
-
 app.use(cors());
 
 app.use(express.json());
 
 /* ================= MONGODB CONNECTION ================= */
 
-mongoose
-  .connect(process.env.MONGO_URL)
-  .then(() => {
+mongoose.connect(
+  "mongodb://contactx_user:ContactX123@ac-ftsrkq0-shard-00-00.qlbl8vy.mongodb.net:27017,ac-ftsrkq0-shard-00-01.qlbl8vy.mongodb.net:27017,ac-ftsrkq0-shard-00-02.qlbl8vy.mongodb.net:27017/?ssl=true&replicaSet=atlas-rlt9ld-shard-0&authSource=admin&appName=Cluster0"
+)
 
-    console.log("MongoDB Connected");
+.then(() => {
 
-  })
-  .catch((err) => {
+  console.log("MongoDB Connected");
 
-    console.log(
-      "MongoDB Error:",
-      err
-    );
+})
 
-  });
+.catch((err) => {
+
+  console.log(
+    "MongoDB Error:",
+    err
+  );
+
+});
 
 /* ================= HOME ROUTE ================= */
 
@@ -530,8 +531,7 @@ app.get("/create-admin", async (req, res) => {
 
 /* ================= SERVER ================= */
 
-const PORT =
-  process.env.PORT || 5000;
+const PORT = 5000;
 
 app.listen(PORT, () => {
 
